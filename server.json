@@ -1,0 +1,65 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.listingrail.pricesentry/pricesentry",
+  "title": "PriceSentry: Competitor Price & Stock Monitor",
+  "description": "Read-only competitor price, stock and MAP monitoring MCP server with a free 5-URL checker.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pricesentry.listingrail.com/mcp",
+  "repository": {
+    "url": "https://github.com/benthepythondev00/pricesentry-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pricesentry.listingrail.com/mcp/rpc",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "PriceSentry API key as 'Bearer <key>' from the PriceSentry workspace",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "documentationUrl": "https://pricesentry.listingrail.com/mcp",
+      "openapiUrl": "https://pricesentry.listingrail.com/openapi.json",
+      "pricingUrl": "https://pricesentry.listingrail.com/pricing",
+      "privacyPolicyUrl": "https://pricesentry.listingrail.com/privacy",
+      "tools": [
+        {
+          "name": "check_urls",
+          "description": "Check up to 5 public competitor product URLs right now for price, currency, stock state, variant and timestamp."
+        },
+        {
+          "name": "list_tracked_items",
+          "description": "List tracked competitor SKUs and variants with last good price, stock state and health status."
+        },
+        {
+          "name": "get_price_history",
+          "description": "Return historical price, stock-state and MAP observations for one item or recent observations."
+        },
+        {
+          "name": "list_map_exceptions",
+          "description": "Return confirmed in-stock MAP price-floor exceptions flagged for human review."
+        },
+        {
+          "name": "get_run_health",
+          "description": "Return per-run health summary and failing URLs grouped by domain with last good observations kept separate."
+        }
+      ],
+      "pricing": {
+        "freeChecker": "5 public product URLs, no account or card",
+        "trialDays": 14,
+        "apiSurchargePct": 0,
+        "starter": "$49/month for 500 billable SKUs",
+        "growth": "$129/month for 2,500 billable SKUs",
+        "scale": "$249/month for 10,000 billable SKUs",
+        "annual": "$490, $1,290 and $2,490 (10x monthly)"
+      }
+    }
+  }
+}
